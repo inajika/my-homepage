@@ -7,7 +7,8 @@
   "postCreateCommand": "sudo chown -R 1000:1000 /home/node/.npm 2>/dev/null; npm install && npx playwright install --with-deps && (node -v | sed 's/^.\\{1\\}//' > .node-version)", // `.node-version`を開発コンテナに合わせて自動更新
   "postStartCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && git config --global core.editor vim",
   "features": {
-    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
   },
   "mounts": [
     "source=${localEnv:HOME}/.claude,target=/home/node/.claude,type=bind"
