@@ -7,11 +7,11 @@
 - 画面に影響する変更では、ビルド後に`npm run e2e`も実行します
 
 ## コマンド操作
-- 動作確認やテストをするコマンドは[CONTRIBUTING.md](./.github/CONTRIBUTING.md)を参照します
+- 動作確認やテストをするコマンドは[CONTRIBUTING.md](./CONTRIBUTING.md)を参照します
 - あなたが立ち上げたプロセスは利用終了後に終了させます
 
 ## Git操作
-- Git操作に関する規約は[CONTRIBUTING.md](./.github/CONTRIBUTING.md)に従います
+- Git操作に関する規約は[CONTRIBUTING.md](./CONTRIBUTING.md)に従います
 - 作業用ブランチは`develop`から作成します
 
 ## 禁止事項

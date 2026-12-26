@@ -1,14 +1,14 @@
 # Contribution Guide
-開発についての指針です。コーディング規約は[docs/coding-guidelines.md](../docs/coding-guidelines.md)を参照してください。
+開発についての指針です。コーディング規約は[docs/coding-guidelines.md](./docs/coding-guidelines.md)を参照してください。
 
 ## コードを修正するには
 ### 開発環境をつくる
-必要な開発環境は[README.md](../README.md#開発環境)を見てください。
+必要な開発環境は[README.md](./README.md#開発環境)を見てください。
 
 ### 開発環境向けの環境変数を設定する
 開発には環境変数の設定も必要です。
 
-詳細は[README.md](../README.md#環境変数)を見てください。
+詳細は[README.md](./README.md#環境変数)を見てください。
 
 ### Issueをつくる
 Issueの作成は任意です。
