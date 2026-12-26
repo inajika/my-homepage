@@ -91,3 +91,41 @@ GitHub Actionsで実施しています。
 
 #### 本番環境デプロイ
 `master`ブランチにマージされたとき
+
+## バージョンとリリース
+アプリに影響のある変更には、[セマンティックバージョニング](https://semver.org/lang/ja/)に沿ったバージョンのタグを付けます。
+
+### 対象となる変更
+ビルドされるサイトや本番の実行環境に影響する変更は、バージョンを上げます。
+
+ドキュメント、DevContainer、CI、テストだけの変更など、サイトに影響しないものは上げません。
+
+### バージョンの上げ方
+|種類|対象|
+|:---:|----|
+|MAJOR|サイトの全面刷新|
+|MINOR|機能追加、基盤の移行、フレームワークのメジャー更新|
+|PATCH|不具合修正、依存パッケージの更新、軽微な変更|
+
+1回のリリースに複数の変更がある場合は、最も大きい種類を採用します。
+
+### リリース手順
+1. 作業用ブランチで`package.json`と`package-lock.json`の`version`を更新し、コミットする
+    ```bash
+    npm version patch --no-git-tag-version # patch、minor、majorのいずれか
+    ```
+2. `develop`にマージし、検証環境を確認する
+3. `develop`から`master`へのPull Requestを作成してマージする(本番環境にデプロイされます)
+4. `master`のマージコミットに`vX.Y.Z`タグを付けてプッシュする
+    ```bash
+    git switch master
+    git pull origin master
+    git tag vX.Y.Z
+    git push origin vX.Y.Z
+    ```
+5. そのタグからGitHub Releaseを作成する
+    - タイトルはリリース日(`YYYY-MM-DD`)。同じ日の2回目は`YYYY-MM-DD_2nd`
+    - 本文は自動生成ノート
+    ```bash
+    gh release create vX.Y.Z --verify-tag --title YYYY-MM-DD --generate-notes
+    ```
