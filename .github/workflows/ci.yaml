@@ -17,7 +17,8 @@ env:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # Playwright 1.56 が Ubuntu 26.04 未対応のため固定。Playwright を更新したら戻せる
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
